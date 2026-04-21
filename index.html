@@ -3,161 +3,492 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HONGO SPORTS</title>
+  <title>HONGO SPORTS | 横浜市中区のバドミントン・テニス専門店</title>
+  <meta name="description" content="横浜市中区のHONGO SPORTS。バドミントン・テニスのガット張り、ラケット・ストリング販売、各種スポーツ用品のお取り寄せに対応しています。">
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f8f8f8;
-      color: #222;
+    :root{
+      --green:#1f5d49;
+      --green-dark:#153f32;
+      --green-soft:#edf6f2;
+      --line:#d8e4dc;
+      --text:#23312b;
+      --muted:#64746c;
+      --bg:#f6f7f6;
+      --white:#ffffff;
+      --shadow:0 10px 24px rgba(0,0,0,.08);
+      --radius:18px;
+      --max:1100px;
     }
 
-    header {
-      background: #0a7f5a;
-      color: white;
-      text-align: center;
-      padding: 20px;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.8;
+    }
+    a{text-decoration:none;color:inherit}
+    img{display:block;max-width:100%}
+    .container{width:min(var(--max),92vw);margin:0 auto}
+
+    .header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(255,255,255,.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .header-inner{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      color:var(--green-dark);
+      letter-spacing:.05em;
+    }
+    .logo small{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:500;
+      margin-top:2px;
+      letter-spacing:.02em;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 32px;
+    .hero{
+      background:#fff;
+      border-bottom:1px solid var(--line);
+    }
+    .hero-inner{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:24px;
+      align-items:center;
+      padding:34px 0 30px;
+    }
+    .badge{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:var(--green-soft);
+      color:var(--green-dark);
+      border:1px solid #d5e5dc;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:14px;
+    }
+    h1{
+      margin:0 0 12px;
+      font-size:clamp(28px,4.8vw,46px);
+      line-height:1.2;
+      color:var(--green-dark);
+    }
+    .hero p{
+      margin:0 0 12px;
+      color:var(--muted);
+      font-size:16px;
+      max-width:800px;
+    }
+    .hero-photo{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .hero-photo img{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+    }
+    .hero-cap{
+      padding:10px 14px;
+      color:var(--muted);
+      font-size:14px;
+      border-top:1px solid var(--line);
+      background:#fff;
     }
 
-    header p {
-      margin: 8px 0 0;
-      font-size: 18px;
-      letter-spacing: 1px;
+    .cta{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .btn{
+      display:inline-block;
+      padding:12px 18px;
+      border-radius:999px;
+      font-weight:700;
+    }
+    .btn-primary{
+      background:var(--green);
+      color:#fff;
+      box-shadow:var(--shadow);
+    }
+    .btn-secondary{
+      background:#fff;
+      border:1px solid var(--line);
+      color:var(--green-dark);
     }
 
-    .hero {
-      position: relative;
+    .quick-nav{
+      padding:26px 0 8px;
+    }
+    .nav-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .nav-card{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:20px;
+      transition:.2s ease;
+    }
+    .nav-card:hover{
+      transform:translateY(-2px);
+    }
+    .nav-card h3{
+      margin:0 0 8px;
+      font-size:20px;
+      color:var(--green-dark);
+    }
+    .nav-card p{
+      margin:0;
+      font-size:14px;
+      color:var(--muted);
     }
 
-    .hero img {
-      width: 100%;
-      height: auto;
-      display: block;
+    .section{
+      padding:44px 0;
+    }
+    .block{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px;
+    }
+    .title{
+      margin:0 0 8px;
+      font-size:28px;
+      color:var(--green-dark);
+      line-height:1.25;
+    }
+    .lead{
+      margin:0 0 20px;
+      color:var(--muted);
+      font-size:14px;
     }
 
-    .hero-text {
-      position: absolute;
-      left: 20px;
-      bottom: 20px;
-      background: rgba(0,0,0,0.5);
-      color: white;
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-size: 18px;
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
     }
 
-    .section {
-      background: white;
-      margin: 20px;
-      padding: 30px;
-      border-radius: 10px;
+    .service-list{
+      display:grid;
+      gap:10px;
+    }
+    .service-list div{
+      padding:12px 14px;
+      background:var(--green-soft);
+      border:1px solid #d9e7df;
+      border-radius:12px;
+      color:#36453f;
     }
 
-    h2 {
-      border-left: 5px solid #0a7f5a;
-      padding-left: 10px;
-      margin-top: 0;
-      font-size: 32px;
+    .price-table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:17px;
+    }
+    .price-table th,.price-table td{
+      padding:14px 8px;
+      border-bottom:1px solid var(--line);
+      text-align:left;
+    }
+    .price-table th{
+      width:58%;
+      color:var(--green-dark);
     }
 
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+    .notice{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:14px;
     }
 
-    .gallery img {
-      width: calc(50% - 8px);
-      border-radius: 10px;
-      display: block;
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+    }
+    .gallery-item{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+    .gallery-item img{
+      width:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+    }
+    .caption{
+      padding:10px 14px;
+      color:var(--muted);
+      font-size:14px;
+      border-top:1px solid var(--line);
+      background:#fff;
     }
 
-    .map iframe {
-      width: 100%;
-      height: 320px;
-      border: 0;
-      border-radius: 10px;
+    .info-list{
+      display:grid;
+      grid-template-columns:130px 1fr;
+      gap:10px 16px;
+      align-items:start;
+      font-size:15px;
+    }
+    .info-list div:nth-child(odd){
+      color:var(--muted);
+      font-weight:700;
     }
 
-    footer {
-      text-align: center;
-      background: #333;
-      color: white;
-      padding: 20px;
-      margin-top: 30px;
+    .map-wrap{
+      overflow:hidden;
+      border-radius:16px;
+      border:1px solid var(--line);
+    }
+    .map-wrap iframe{
+      width:100%;
+      height:340px;
+      border:0;
     }
 
-    @media (max-width: 768px) {
-      .gallery img {
-        width: 100%;
+    .footer{
+      padding:26px 0 40px;
+      color:var(--muted);
+      text-align:center;
+      font-size:13px;
+    }
+
+    @media (max-width: 900px){
+      .hero-inner,.nav-grid,.grid-2,.gallery{
+        grid-template-columns:1fr;
       }
-
-      .hero-text {
-        font-size: 16px;
-        left: 12px;
-        right: 12px;
-        bottom: 12px;
+      .info-list{
+        grid-template-columns:1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>HONGO SPORTS</h1>
-    <p>BADMINTON & TENNIS</p>
-  </header>
-
-  <div class="hero">
-    <img src="hero.jpg" alt="ガット張り作業風景">
-    <div class="hero-text">ガット張り・スポーツ用品販売</div>
-  </div>
-
-  <div class="section">
-    <h2>サービス内容</h2>
-    <p>・バドミントン・テニスのガット張り</p>
-    <p>・ラケット、ストリング、各種用品の販売</p>
-    <p>・バレーボール、卓球用品、学校体育用品のお取り寄せ対応</p>
-  </div>
-
-  <div class="section">
-    <h2>店内展示</h2>
-    <div class="gallery">
-      <img src="inside1.jpg" alt="店内写真1">
-      <img src="inside2.jpg" alt="店内写真2">
-      <img src="outside.jpg" alt="店舗外観">
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      HONGO SPORTS
+      <small>横浜市中区のバドミントン・テニス専門店</small>
     </div>
   </div>
+</header>
 
-  <div class="section">
-    <h2>営業時間</h2>
-    <p>月・火・水・木　13:00～18:00</p>
-    <p>金・土・日・祝日　休業</p>
+<section class="hero">
+  <div class="container hero-inner">
+    <div>
+      <div class="badge">BADMINTON & TENNIS STRINGING</div>
+      <h1>相談しやすく、分かりやすい<br>地域のガット張り専門店</h1>
+      <p>
+        HONGO SPORTSは、横浜市中区でバドミントン・テニスのガット張りを中心に営業しております。
+        ラケット・ストリング販売のほか、各種スポーツ用品のお取り寄せにも対応しています。
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="tel:045-319-4352">045-319-4352 に電話する</a>
+        <a class="btn btn-secondary" href="#price">料金を見る</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="outside.jpg" alt="HONGO SPORTS 店舗外観">
+      <div class="hero-cap">店舗外観</div>
+    </div>
   </div>
+</section>
 
-  <div class="section">
-    <h2>お問い合わせ</h2>
-    <p>TEL：045-319-4352</p>
-    <p>住所：神奈川県横浜市中区本郷町1-18 青木ビル105</p>
+<section class="quick-nav">
+  <div class="container">
+    <div class="nav-grid">
+      <a class="nav-card" href="#philosophy">
+        <h3>店舗理念</h3>
+        <p>店づくりの考え方</p>
+      </a>
+      <a class="nav-card" href="#price">
+        <h3>料金表</h3>
+        <p>張り料金を確認できます</p>
+      </a>
+      <a class="nav-card" href="#service">
+        <h3>サービス内容</h3>
+        <p>対応できる内容はこちら</p>
+      </a>
+      <a class="nav-card" href="#shop">
+        <h3>店舗情報</h3>
+        <p>営業時間・地図・連絡先</p>
+      </a>
+    </div>
   </div>
+</section>
 
-  <div class="section map">
-    <h2>Googleマップ</h2>
-    <iframe
-      src="https://www.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%9C%AC%E9%83%B7%E7%94%BA1-18%20%E9%9D%92%E6%9C%A8%E3%83%93%E3%83%AB105&output=embed"
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
+<section class="section" id="philosophy">
+  <div class="container">
+    <div class="block">
+      <h2 class="title">店舗理念</h2>
+      <p class="lead">一人ひとりに合った張り上げと、相談しやすい店づくりを大切にしています。</p>
+      <p>
+        HONGO SPORTSは、お客様のプレースタイルやご希望に合わせて、
+        最適なガット張りをご提案することを大切にしています。
+      </p>
+      <p>
+        丁寧・スピード・品質を重視し、初心者の方から経験者の方まで、
+        安心してご相談いただける店舗を目指しています。
+      </p>
+    </div>
   </div>
+</section>
 
-  <footer>
-    <p>© HONGO SPORTS</p>
-  </footer>
+<section class="section" id="price">
+  <div class="container">
+    <div class="block">
+      <h2 class="title">ガット張り料金</h2>
+      <p class="lead">分かりやすい料金でご案内しております。</p>
+      <table class="price-table">
+        <tr>
+          <th>バドミントン・ソフトテニス</th>
+          <td>1,650円（税込）</td>
+        </tr>
+        <tr>
+          <th>テニス</th>
+          <td>1,980円（税込）</td>
+        </tr>
+      </table>
+      <div class="notice">
+        ※ ガット持ち込みも同料金<br>
+        ※ 即日対応可能（混雑状況により変動あり）
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="service">
+  <div class="container">
+    <div class="grid-2">
+      <div class="block">
+        <h2 class="title">サービス内容</h2>
+        <p class="lead">店頭サービスとご注文対応を行っております。</p>
+        <div class="service-list">
+          <div>バドミントン・テニスのガット張り</div>
+          <div>ラケット・ストリング販売</div>
+          <div>バレーボール・卓球用品のお取り寄せ</div>
+          <div>学校体育用品のご注文対応</div>
+        </div>
+      </div>
+      <div class="block">
+        <h2 class="title">取扱ブランド</h2>
+        <p class="lead">店頭・お取り寄せ対応ブランドの一例です。</p>
+        <div class="service-list">
+          <div>YONEX</div>
+          <div>ASICS / VICTOR</div>
+          <div>Babolat / GOSEN / DUNLOP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="block">
+      <h2 class="title">店舗写真</h2>
+      <p class="lead">作業風景と店内の様子をご覧いただけます。</p>
+      <div class="gallery">
+        <div class="gallery-item">
+          <img src="stringing.jpg" alt="ガット張り作業風景">
+          <div class="caption">ガット張り作業風景</div>
+        </div>
+        <div class="gallery-item">
+          <img src="inside1.jpg" alt="店内写真1">
+          <div class="caption">店内商品コーナー</div>
+        </div>
+        <div class="gallery-item">
+          <img src="inside2.jpg" alt="店内写真2">
+          <div class="caption">ラケット・アクセサリーコーナー</div>
+        </div>
+        <div class="gallery-item">
+          <img src="outside.jpg" alt="店舗外観">
+          <div class="caption">店舗外観</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="container">
+    <div class="grid-2">
+      <div class="block">
+        <h2 class="title">店舗情報</h2>
+        <p class="lead">ご来店前に営業時間をご確認ください。</p>
+        <div class="info-list">
+          <div>店名</div><div>HONGO SPORTS</div>
+          <div>住所</div><div>神奈川県横浜市中区本郷町1-18 青木ビル105</div>
+          <div>電話</div><div>045-319-4352</div>
+          <div>営業時間</div><div>月・火・水・木　13:00〜18:00</div>
+          <div>休業日</div><div>金・土・日・祝日</div>
+        </div>
+      </div>
+      <div class="block">
+        <h2 class="title">Googleマップ</h2>
+        <p class="lead">地図から場所をご確認いただけます。</p>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps?q=35.4346,139.6513&z=18&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="block">
+      <h2 class="title">お問い合わせ</h2>
+      <p class="lead">ガット張りのご相談や商品のお取り寄せについて、お気軽にお問い合わせください。</p>
+      <p><strong>TEL：</strong>045-319-4352</p>
+      <p><strong>住所：</strong>神奈川県横浜市中区本郷町1-18 青木ビル105</p>
+      <p style="margin-top:16px;">
+        <a class="btn btn-primary" href="tel:045-319-4352">電話する</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">© HONGO SPORTS</div>
+</footer>
 
 </body>
 </html>
