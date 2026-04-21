@@ -1,123 +1,163 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HONGO SPORTS</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HONGO SPORTS</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      color: #222;
+    }
 
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f8f8f8;
-}
+    header {
+      background: #0a7f5a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
 
-header {
-  background: #0a7f5a;
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
 
-.hero {
-  position: relative;
-}
+    header p {
+      margin: 8px 0 0;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
 
-.hero img {
-  width: 100%;
-  height: auto;
-}
+    .hero {
+      position: relative;
+    }
 
-.hero-text {
-  position: absolute;
-  bottom: 20px;
-  left: 20px;
-  color: white;
-  background: rgba(0,0,0,0.5);
-  padding: 10px;
-}
+    .hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
 
-.section {
-  padding: 30px;
-  background: white;
-  margin: 20px;
-  border-radius: 10px;
-}
+    .hero-text {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 18px;
+    }
 
-h2 {
-  border-left: 5px solid #0a7f5a;
-  padding-left: 10px;
-}
+    .section {
+      background: white;
+      margin: 20px;
+      padding: 30px;
+      border-radius: 10px;
+    }
 
-.gallery img {
-  width: 100%;
-  max-width: 300px;
-  margin: 10px;
-  border-radius: 10px;
-}
+    h2 {
+      border-left: 5px solid #0a7f5a;
+      padding-left: 10px;
+      margin-top: 0;
+      font-size: 32px;
+    }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  background: #333;
-  color: white;
-}
-</style>
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .gallery img {
+      width: calc(50% - 8px);
+      border-radius: 10px;
+      display: block;
+    }
+
+    .map iframe {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      background: #333;
+      color: white;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .gallery img {
+        width: 100%;
+      }
+
+      .hero-text {
+        font-size: 16px;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-<h1>HONGO SPORTS</h1>
-<p>BADMINTON & TENNIS</p >
-</header>
+  <header>
+    <h1>HONGO SPORTS</h1>
+    <p>BADMINTON & TENNIS</p>
+  </header>
 
-<div class="hero">
-< img src="https://via.placeholder.com/1200x600" alt="shop">
-<div class="hero-text">
-<p>专业穿线 / 高品质装备</p >
-</div>
-</div>
+  <div class="hero">
+    <img src="hero.jpg" alt="ガット張り作業風景">
+    <div class="hero-text">ガット張り・スポーツ用品販売</div>
+  </div>
 
-<div class="section">
-<h2>服务内容</h2>
-<p>🎾 网球 / 羽毛球穿线服务</p >
-<p>🔥 网球线全品 20% OFF</p >
-<p>🎁 附赠礼品活动中</p >
-</div>
+  <div class="section">
+    <h2>サービス内容</h2>
+    <p>・バドミントン・テニスのガット張り</p>
+    <p>・ラケット、ストリング、各種用品の販売</p>
+    <p>・バレーボール、卓球用品、学校体育用品のお取り寄せ対応</p>
+  </div>
 
-<div class="section">
-<h2>店内展示</h2>
-<div class="gallery">
-< img src="https://via.placeholder.com/300">
-< img src="https://via.placeholder.com/300">
-< img src="https://via.placeholder.com/300">
-</div>
-</div>
+  <div class="section">
+    <h2>店内展示</h2>
+    <div class="gallery">
+      <img src="inside1.jpg" alt="店内写真1">
+      <img src="inside2.jpg" alt="店内写真2">
+      <img src="outside.jpg" alt="店舗外観">
+    </div>
+  </div>
 
-<div class="section">
-<h2>营业时间</h2>
-<p>月～木：13:00～18:00</p >
-<p>周五・周六：休息</p >
-<p>祝日：休息</p >
-</div>
+  <div class="section">
+    <h2>営業時間</h2>
+    <p>月・火・水・木　13:00～18:00</p>
+    <p>金・土・日・祝日　休業</p>
+  </div>
 
-<div class="section">
-<h2>联系我们</h2>
-<p>📞 045-319-4352</p >
-</div>
+  <div class="section">
+    <h2>お問い合わせ</h2>
+    <p>TEL：045-319-4352</p>
+    <p>住所：神奈川県横浜市中区本郷町1-18 青木ビル105</p>
+  </div>
 
-<div class="section">
-<h2>Google地图</h2>
-<iframe 
-src="https://www.google.com/maps?q=本郷スポーツ&output=embed" 
-width="100%" height="300" style="border:0;">
-</iframe>
-</div>
+  <div class="section map">
+    <h2>Googleマップ</h2>
+    <iframe
+      src="https://www.google.com/maps?q=%E7%A5%9E%E5%A5%88%E5%B7%9D%E7%9C%8C%E6%A8%AA%E6%B5%9C%E5%B8%82%E4%B8%AD%E5%8C%BA%E6%9C%AC%E9%83%B7%E7%94%BA1-18%20%E9%9D%92%E6%9C%A8%E3%83%93%E3%83%AB105&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
 
-<footer>
-<p>© HONGO SPORTS</p >
-</footer>
+  <footer>
+    <p>© HONGO SPORTS</p>
+  </footer>
 
 </body>
 </html>
