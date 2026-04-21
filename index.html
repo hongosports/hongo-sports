@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HONGO SPORTS | 横浜市中区のバドミントン・テニス専門店</title>
-  <meta name="description" content="横浜市中区のHONGO SPORTS。バドミントン・テニスのガット張り、ラケット・ストリング販売、各種スポーツ用品のお取り寄せに対応しています。">
+  <meta name="description" content="横浜市中区のHONGO SPORTS。バドミントン・テニスのガット張り、ラケット・ストリング販売、卓球用品、各種スポーツ用品のお取り寄せに対応しています。">
   <style>
     :root{
       --green:#1f5d49;
@@ -17,7 +17,7 @@
       --white:#ffffff;
       --shadow:0 10px 24px rgba(0,0,0,.08);
       --radius:18px;
-      --max:1100px;
+      --max:1120px;
     }
 
     *{box-sizing:border-box}
@@ -69,7 +69,7 @@
     }
     .hero-inner{
       display:grid;
-      grid-template-columns:1.1fr .9fr;
+      grid-template-columns:1.08fr .92fr;
       gap:24px;
       align-items:center;
       padding:34px 0 30px;
@@ -210,6 +210,23 @@
       color:#36453f;
     }
 
+    .brand-box{
+      display:grid;
+      gap:12px;
+    }
+    .brand-item{
+      padding:14px 16px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:14px;
+    }
+    .brand-item strong{
+      display:block;
+      margin-bottom:6px;
+      color:var(--green-dark);
+      font-size:16px;
+    }
+
     .price-table{
       width:100%;
       border-collapse:collapse;
@@ -311,10 +328,10 @@
   <div class="container hero-inner">
     <div>
       <div class="badge">BADMINTON & TENNIS STRINGING</div>
-      <h1>相談しやすく、分かりやすい<br>地域のガット張り専門店</h1>
+      <h1>相談しやすく、分かりやすい<br>地域のスポーツ専門店</h1>
       <p>
         HONGO SPORTSは、横浜市中区でバドミントン・テニスのガット張りを中心に営業しております。
-        ラケット・ストリング販売のほか、各種スポーツ用品のお取り寄せにも対応しています。
+        ラケット・ストリング販売のほか、卓球用品、各種スポーツ用品のお取り寄せにも対応しています。
       </p>
       <div class="cta">
         <a class="btn btn-primary" href="tel:045-319-4352">045-319-4352 に電話する</a>
@@ -355,10 +372,10 @@
   <div class="container">
     <div class="block">
       <h2 class="title">店舗理念</h2>
-      <p class="lead">一人ひとりに合った張り上げと、相談しやすい店づくりを大切にしています。</p>
+      <p class="lead">一人ひとりに合った提案と、相談しやすい店づくりを大切にしています。</p>
       <p>
         HONGO SPORTSは、お客様のプレースタイルやご希望に合わせて、
-        最適なガット張りをご提案することを大切にしています。
+        最適なガット張りや商品選びをご提案することを大切にしています。
       </p>
       <p>
         丁寧・スピード・品質を重視し、初心者の方から経験者の方まで、
@@ -400,17 +417,30 @@
         <div class="service-list">
           <div>バドミントン・テニスのガット張り</div>
           <div>ラケット・ストリング販売</div>
-          <div>バレーボール・卓球用品のお取り寄せ</div>
-          <div>学校体育用品のご注文対応</div>
+          <div>卓球用品の販売・お取り寄せ</div>
+          <div>バレーボール・学校体育用品のご注文対応</div>
         </div>
       </div>
       <div class="block">
-        <h2 class="title">取扱ブランド</h2>
-        <p class="lead">店頭・お取り寄せ対応ブランドの一例です。</p>
-        <div class="service-list">
-          <div>YONEX</div>
-          <div>ASICS / VICTOR</div>
-          <div>Babolat / GOSEN / DUNLOP</div>
+        <h2 class="title">取り扱いブランド</h2>
+        <p class="lead">競技ごとの主要ブランドに対応しています。</p>
+        <div class="brand-box">
+          <div class="brand-item">
+            <strong>バドミントン</strong>
+            YONEX / VICTOR / GOSEN / KIZUNA / DUNLOP / Babolat / TECHNIFIBRE / TOALSON / BLACK KNIGHT
+          </div>
+          <div class="brand-item">
+            <strong>テニス</strong>
+            YONEX / Babolat / DUNLOP / TECHNIFIBRE / TOALSON / GOSEN / Prince / Wilson / HEAD
+          </div>
+          <div class="brand-item">
+            <strong>卓球</strong>
+            BUTTERFLY（バタフライ） / Nittaku（ニッタク） / VICTAS / Yasaka（ヤサカ） / SAKURAI / IRMSOFT / EBANU
+          </div>
+          <div class="brand-item">
+            <strong>その他</strong>
+            ASICS / 各種スポーツ用品お取り寄せ対応
+          </div>
         </div>
       </div>
     </div>
@@ -424,7 +454,7 @@
       <p class="lead">作業風景と店内の様子をご覧いただけます。</p>
       <div class="gallery">
         <div class="gallery-item">
-          <img src="stringing.jpg" alt="ガット張り作業風景">
+          <img src="hero.jpg" alt="ガット張り作業風景">
           <div class="caption">ガット張り作業風景</div>
         </div>
         <div class="gallery-item">
@@ -460,12 +490,17 @@
       </div>
       <div class="block">
         <h2 class="title">Googleマップ</h2>
-        <p class="lead">地図から場所をご確認いただけます。</p>
+        <p class="lead">HONGO SPORTS の場所をご確認いただけます。</p>
         <div class="map-wrap">
           <iframe
-            src="https://www.google.com/maps?q=35.4346,139.6513&z=18&output=embed"
+            src="https://www.google.com/maps?q=HONGO+SPORTS+横浜&output=embed"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="notice" style="margin-top:12px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=HONGO+SPORTS+横浜" target="_blank" rel="noopener noreferrer">
+            Googleマップで開く
+          </a>
         </div>
       </div>
     </div>
